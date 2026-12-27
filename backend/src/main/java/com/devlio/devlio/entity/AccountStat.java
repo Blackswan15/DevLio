@@ -8,6 +8,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.GenerationType;
 @Entity
@@ -16,9 +18,9 @@ public class AccountStat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(name="linked_acc_id")
-    private Integer linkedAccId;
+    @ManyToOne
+    @JoinColumn(name="linked_acc_id")
+    private LinkedAccount linkedAccount;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name="stats_data",columnDefinition = "jsonb")
@@ -35,12 +37,12 @@ public class AccountStat {
         this.id = id;
     }
 
-    public Integer getLinkedAccId() {
-        return linkedAccId;
+    public LinkedAccount getLinkedAccount() {
+        return linkedAccount;
     }
 
-    public void setLinkedAccId(Integer linkedAccId) {
-        this.linkedAccId = linkedAccId;
+    public void setLinkedAccount(LinkedAccount linkedAccount) {
+        this.linkedAccount = linkedAccount;
     }
 
     public String getStatsData() {
@@ -58,6 +60,8 @@ public class AccountStat {
     public void setFetchedAt(OffsetDateTime fetchedAt) {
         this.fetchedAt = fetchedAt;
     }
+
+    
 
     
 }

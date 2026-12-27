@@ -6,6 +6,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.GenerationType;;
 @Entity
@@ -14,10 +16,13 @@ public class LinkedAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column(name="user_id")
-    private Long userId;
-    @Column(name="plaform_id")
-    private Integer platformId;
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name="platform_id")
+    private Platform platform;
     @Column
     private String username;
     @Column(name="last_synced_at")
@@ -30,17 +35,17 @@ public class LinkedAccount {
     public void setId(Integer id) {
         this.id = id;
     }
-    public Long getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
-    public Integer getPlatformId() {
-        return platformId;
+    public Platform getPlatform() {
+        return platform;
     }
-    public void setPlatformId(Integer platformId) {
-        this.platformId = platformId;
+    public void setPlatform(Platform platform) {
+        this.platform = platform;
     }
     public String getUsername() {
         return username;
