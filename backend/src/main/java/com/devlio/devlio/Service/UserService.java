@@ -17,9 +17,6 @@ public class UserService {
     public boolean isLogged(String email){
         return userRepository.existsByEmail(email);
     }
-    public Optional<User> getUserByEmail(String email){
-        return userRepository.findByEmail(email);
-    }
     public Optional<UserResponse> getUserResponseByEmail(String email){
         return userRepository.findByEmail(email)
         .map(user->new UserResponse(user.getId(),user.getName(),user.getEmail()));
